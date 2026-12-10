@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A density matrix is positive semidefinite with trace one.",
+      "id": "density",
+      "lean_fragment": "def FisherDiscord.IsDensity {n : Type*} [Fintype n] (ρ : Matrix n n ℂ) : Prop :=\n  ρ.PosSemidef ∧ Matrix.trace ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The partial trace over the second factor is $[\\operatorname{tr}_2(\\rho_{12})]_{ac}=\\sum_b(\\rho_{12})_{(a,b),(c,b)}$",
+      "id": "partial-trace",
+      "lean_fragment": "noncomputable def FisherDiscord.partialTrace₂ {d₁ d₂ : ℕ}\n    (ρ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ) :\n    Matrix (Fin d₁) (Fin d₁) ℂ :=\n  fun a c => ∑ b, ρ (a, b) (c, b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and the lifted observable is $H\\otimes I_{d_2}$.",
+      "id": "observable",
+      "lean_fragment": "def FisherDiscord.liftLeft {d₁ d₂ : ℕ} (H : Matrix (Fin d₁) (Fin d₁) ℂ) :\n    Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ :=\n  Matrix.kroneckerMap (· * ·) H (1 : Matrix (Fin d₂) (Fin d₂) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite with trace one. The partial trace over the second factor is $[\\operatorname{tr}_2(\\rho_{12})]_{ac}=\\sum_b(\\rho_{12})_{(a,b),(c,b)}$, and the lifted observable is $H\\otimes I_{d_2}$. Here $[A,B]=AB-BA$ and $\\sqrt{\\sigma}$ is the positive semidefinite square root. For each of $(\\sigma,K)=(\\rho_{12},H\\otimes I_{d_2})$ and $(\\rho_1,H)$, take a Hermitian matrix $L$ satisfying\n\n$$\n\\mathrm{i}[\\sigma,K]=\\tfrac12(L\\sigma+\\sigma L).\n$$",
+      "id": "sld",
+      "lean_fragment": "def FisherDiscord.IsSLD {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ H L : Matrix n n ℂ) : Prop :=\n  L.IsHermitian ∧ Complex.I • (ρ * H - H * ρ) = (1 / 2 : ℂ) • (L * ρ + ρ * L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\nI_{\\mathrm F}(\\sigma,K)&=\\tfrac14\\operatorname{Re}\\operatorname{tr}(\\sigma L^2),\\\\",
+      "id": "sld-fisher",
+      "lean_fragment": "noncomputable def FisherDiscord.fisherSLD {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ L : Matrix n n ℂ) : ℝ :=\n  (1 / 4) * (Matrix.trace (ρ * L * L)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I_{\\mathrm W}(\\sigma,K)&=-\\tfrac12\\operatorname{Re}\\operatorname{tr}\\bigl([\\sqrt{\\sigma},K]^2\\bigr),\\\\\nC(\\sigma,K)&=I_{\\mathrm F}(\\sigma,K)-I_{\\mathrm W}(\\sigma,K).",
+      "id": "wigner-yanase",
+      "lean_fragment": "noncomputable def FisherDiscord.skewWY {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ H : Matrix n n ℂ) : ℝ :=\n  -(1 / 2) * (Matrix.trace ((CFC.sqrt ρ * H - H * CFC.sqrt ρ) ^ 2)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I_{\\mathrm F}(\\sigma,K)&=\\tfrac14\\operatorname{Re}\\operatorname{tr}(\\sigma L^2),\\\\\nI_{\\mathrm W}(\\sigma,K)&=-\\tfrac12\\operatorname{Re}\\operatorname{tr}\\bigl([\\sqrt{\\sigma},K]^2\\bigr),\\\\\nC(\\sigma,K)&=I_{\\mathrm F}(\\sigma,K)-I_{\\mathrm W}(\\sigma,K).\n\\end{aligned}",
+      "id": "fisher-discord",
+      "lean_fragment": "    FisherDiscord.fisherSLD (FisherDiscord.partialTrace₂ ρ) L₁ -\n        FisherDiscord.skewWY (FisherDiscord.partialTrace₂ ρ) H ≤\n      FisherDiscord.fisherSLD ρ L₁₂ -\n        FisherDiscord.skewWY ρ (FisherDiscord.liftLeft (d₂ := d₂) H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite pair of dimensions, every such $\\rho_{12}$ and $H$, and every pair of Hermitian symmetric logarithmic derivatives for the joint and reduced states, does tracing out the second subsystem give the inequality below?\n\n$$\nC(\\rho_1,H)\\ \\le\\ C(\\rho_{12},H\\otimes I_{d_2}).\n$$",
+      "id": "monotonicity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d₁ d₂ : ℕ)\n    (ρ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ)\n    (H : Matrix (Fin d₁) (Fin d₁) ℂ)\n    (L₁₂ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ)\n    (L₁ : Matrix (Fin d₁) (Fin d₁) ℂ),\n    FisherDiscord.IsDensity ρ → H.IsHermitian →\n    FisherDiscord.IsSLD ρ (FisherDiscord.liftLeft (d₂ := d₂) H) L₁₂ →\n    FisherDiscord.IsSLD (FisherDiscord.partialTrace₂ ρ) H L₁ →\n    FisherDiscord.fisherSLD (FisherDiscord.partialTrace₂ ρ) L₁ -\n        FisherDiscord.skewWY (FisherDiscord.partialTrace₂ ρ) H ≤\n      FisherDiscord.fisherSLD ρ L₁₂ -\n        FisherDiscord.skewWY ρ (FisherDiscord.liftLeft (d₂ := d₂) H)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de67461b7109c1335cac488c35adf1d9d9d3fbd2",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the finite-dimensional comparison, with a second-factor partial trace and separate Hermitian SLDs for the two evaluations.",
+      "credit": "Huihui Li, Shunlong Luo and Yue Zhang pose the question in arXiv:2510.15375v1, Section VI, page 10. TrureTuring supplies the separately cited finite counterexample.",
+      "motivation": "The SLD Fisher information and the Wigner–Yanase skew information each decrease weakly under the partial trace considered in the paper. The authors ask whether their difference has the same monotonicity.",
+      "statement": "Let $\\rho_{12}$ be a density matrix on $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_2}$, let $H$ be a Hermitian observable on $\\mathbb C^{d_1}$, and put $\\rho_1=\\operatorname{tr}_2\\rho_{12}$. For a state $\\sigma$ and an observable $K$, let $L$ be a symmetric logarithmic derivative and use the preprint’s normalization of the SLD Fisher information and the Wigner–Yanase skew information to define Fisher discord.\n\n$$\n\\begin{aligned}\nI_{\\mathrm F}(\\sigma,K)&=\\tfrac14\\operatorname{Re}\\operatorname{tr}(\\sigma L^2),\\\\\nI_{\\mathrm W}(\\sigma,K)&=-\\tfrac12\\operatorname{Re}\\operatorname{tr}\\bigl([\\sqrt{\\sigma},K]^2\\bigr),\\\\\nC(\\sigma,K)&=I_{\\mathrm F}(\\sigma,K)-I_{\\mathrm W}(\\sigma,K).\n\\end{aligned}\n$$\n\nFor every finite pair of dimensions, every such $\\rho_{12}$ and $H$, and every pair of Hermitian symmetric logarithmic derivatives for the joint and reduced states, does tracing out the second subsystem give the inequality below?\n\n$$\nC(\\rho_1,H)\\ \\le\\ C(\\rho_{12},H\\otimes I_{d_2}).\n$$",
+      "title": "Li–Luo–Zhang’s question on Fisher discord under partial trace"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化有限维双体比较，对第二个子系统取偏迹，并为联合态与约化态分别量化厄米对称对数导数。",
+      "credit": "Huihui Li、Shunlong Luo 和 Yue Zhang 在 arXiv:2510.15375v1 第 VI 节第 10 页提出此问。TrureTuring 提供另行引用的有限维反例。",
+      "motivation": "对论文所说的偏迹，对称对数导数量子费舍尔信息和 Wigner–Yanase 斜信息各自不增。作者问两者之差是否也具有同一单调性。",
+      "statement": "设 $\\rho_{12}$ 是 $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_2}$ 上的密度矩阵，$H$ 是 $\\mathbb C^{d_1}$ 上的厄米可观测量，记 $\\rho_1=\\operatorname{tr}_2\\rho_{12}$。对状态 $\\sigma$ 与可观测量 $K$，取对称对数导数 $L$，按预印本的归一化，用对称对数导数量子费舍尔信息与 Wigner–Yanase 斜信息之差定义费舍尔失谐。\n\n$$\n\\begin{aligned}\nI_{\\mathrm F}(\\sigma,K)&=\\tfrac14\\operatorname{Re}\\operatorname{tr}(\\sigma L^2),\\\\\nI_{\\mathrm W}(\\sigma,K)&=-\\tfrac12\\operatorname{Re}\\operatorname{tr}\\bigl([\\sqrt{\\sigma},K]^2\\bigr),\\\\\nC(\\sigma,K)&=I_{\\mathrm F}(\\sigma,K)-I_{\\mathrm W}(\\sigma,K).\n\\end{aligned}\n$$\n\n对任意有限维数、任意上述 $\\rho_{12}$ 和 $H$，以及分别为联合态与约化态选取的任意一对厄米对称对数导数，对第二个子系统取偏迹后是否总满足下列不等式？\n\n$$\nC(\\rho_1,H)\\ \\le\\ C(\\rho_{12},H\\otimes I_{d_2}).\n$$",
+      "title": "费舍尔失谐在偏迹下是否不增"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041500-8220-FisherDiscordPartialTraceMonotonicity",
+  "review_scope": {
+    "boundary_cases": "Zero-dimensional products have empty trace zero and violate trace one. Singular states remain admissible. The SLD equation is solvable on the nonzero eigenvalue sums, with kernel-to-kernel freedom giving no contribution to the Fisher trace.",
+    "correspondence": {
+      "conclusion": "The reduced discord computed with the local H is at most the joint discord computed with H tensored with the identity on the discarded subsystem.",
+      "correspondence": "The product of Fin index types gives the tensor-product basis, partialTrace₂ sums the second coordinate, liftLeft tensors H with the identity, and the two real differences expand C on the two sides.",
+      "definitions": "Section II Eqs. (6) and (7) and the equation immediately after (6) specify the SLD, the one-quarter Fisher term and the minus-one-half Wigner–Yanase term. Section III Eq. (10) subtracts the second term from the first.",
+      "hypotheses": "The joint density matrix is positive semidefinite of trace one. H is Hermitian on the first factor. The joint and reduced SLDs are Hermitian and satisfy the SLD equation with their respective states and observables.",
+      "reviewer": "site-review-6xNytZAwae7qSzxY6XWQVaYBReq2haKy18pLquBpJcA",
+      "scope": "The source asks about bipartite states. This target registers the finite-dimensional comparison, including mixed and rank-deficient states and all admissible Hermitian SLD choices.",
+      "source_statement": "Section VI, page 10, right column, fourth paragraph asks whether Fisher discord for a bipartite state is nonincreasing upon tracing out the second subsystem. The frozen README states the universal nonincrease comparison in finite dimensions."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib and uses its matrix positivity, trace, Kronecker product and continuous-functional-calculus square root. The archived disproof is a separately pinned citation.",
+    "domains": "Both dimensions are natural numbers. The joint state and observable act on the indicated finite complex spaces, and the two SLD matrices are separately typed on the joint and retained spaces.",
+    "nonvacuity": "Trace-one projectors exist on nonempty finite product spaces. The archived two-qubit example exhibits a legitimate joint density matrix, observable and SLD on each space.",
+    "preparer": "site-publication-de67461b7109c1335cac488c35adf1d9d9d3fbd2",
+    "reviewer": "site-review-6xNytZAwae7qSzxY6XWQVaYBReq2haKy18pLquBpJcA",
+    "source_sha256": "940fd667077027e74e4d59dcce959323d428f03f80524204d87b390ff8aef199",
+    "target_digest": "076dccec63110c05a0a1ded250cc91e0fc6e581fe4a9778a4fff1de67dfd5d6b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Huihui Li",
+      "Shunlong Luo",
+      "Yue Zhang"
+    ],
+    "locator": "§ VI (Summary), printed and PDF p. 10, right column, fourth paragraph, beginning “Both the quantum Fisher information based on the symmetric logarithmic derivative”. The question follows “It is natural to consider such an open question”. The definitions are in § II, p. 2, Eqs. (6)–(7), and § III, p. 3, Eq. (10).",
+    "path": "README.md",
+    "prior_credit": "Li, Luo and Zhang pose partial-trace monotonicity of Fisher discord as an open question in the cited preprint. TrureTuring’s pinned Lean theorem refutes the full finite-dimensional comparison. Its flagged two-qubit example has joint discord zero and reduced discord 4/25.",
+    "revision": "de67461b7109c1335cac488c35adf1d9d9d3fbd2",
+    "sha256": "940fd667077027e74e4d59dcce959323d428f03f80524204d87b390ff8aef199"
+  },
+  "source_digest": "940fd667077027e74e4d59dcce959323d428f03f80524204d87b390ff8aef199",
+  "sources": {
+    "README.md": {
+      "sha256": "940fd667077027e74e4d59dcce959323d428f03f80524204d87b390ff8aef199"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\n/-- A density matrix is positive semidefinite and has trace one. -/\ndef FisherDiscord.IsDensity {n : Type*} [Fintype n] (ρ : Matrix n n ℂ) : Prop :=\n  ρ.PosSemidef ∧ Matrix.trace ρ = 1\n\n/-- Partial trace over the second factor in the product basis. -/\nnoncomputable def FisherDiscord.partialTrace₂ {d₁ d₂ : ℕ}\n    (ρ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ) :\n    Matrix (Fin d₁) (Fin d₁) ℂ :=\n  fun a c => ∑ b, ρ (a, b) (c, b)\n\n/-- The observable on the first factor tensored with the identity. -/\ndef FisherDiscord.liftLeft {d₁ d₂ : ℕ} (H : Matrix (Fin d₁) (Fin d₁) ℂ) :\n    Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ :=\n  Matrix.kroneckerMap (· * ·) H (1 : Matrix (Fin d₂) (Fin d₂) ℂ)\n\n/-- The Hermitian symmetric logarithmic derivative equation for unitary evolution. -/\ndef FisherDiscord.IsSLD {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ H L : Matrix n n ℂ) : Prop :=\n  L.IsHermitian ∧ Complex.I • (ρ * H - H * ρ) = (1 / 2 : ℂ) • (L * ρ + ρ * L)\n\n/-- The SLD Fisher information in the normalization of Eq. (6). -/\nnoncomputable def FisherDiscord.fisherSLD {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ L : Matrix n n ℂ) : ℝ :=\n  (1 / 4) * (Matrix.trace (ρ * L * L)).re\n\n/-- The Wigner–Yanase skew information from Eq. (7). -/\nnoncomputable def FisherDiscord.skewWY {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ H : Matrix n n ℂ) : ℝ :=\n  -(1 / 2) * (Matrix.trace ((CFC.sqrt ρ * H - H * CFC.sqrt ρ) ^ 2)).re\n\n/-- The partial-trace monotonicity proposition from Li, Luo and Zhang, § VI. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d₁ d₂ : ℕ)\n    (ρ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ)\n    (H : Matrix (Fin d₁) (Fin d₁) ℂ)\n    (L₁₂ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ)\n    (L₁ : Matrix (Fin d₁) (Fin d₁) ℂ),\n    FisherDiscord.IsDensity ρ → H.IsHermitian →\n    FisherDiscord.IsSLD ρ (FisherDiscord.liftLeft (d₂ := d₂) H) L₁₂ →\n    FisherDiscord.IsSLD (FisherDiscord.partialTrace₂ ρ) H L₁ →\n    FisherDiscord.fisherSLD (FisherDiscord.partialTrace₂ ρ) L₁ -\n        FisherDiscord.skewWY (FisherDiscord.partialTrace₂ ρ) H ≤\n      FisherDiscord.fisherSLD ρ L₁₂ -\n        FisherDiscord.skewWY ρ (FisherDiscord.liftLeft (d₂ := d₂) H)\n",
+    "state": "preparing",
+    "target_digest": "076dccec63110c05a0a1ded250cc91e0fc6e581fe4a9778a4fff1de67dfd5d6b"
+  },
+  "target_id": "proposition"
+}

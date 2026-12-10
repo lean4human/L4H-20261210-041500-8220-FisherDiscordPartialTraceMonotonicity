@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positivity includes matrices with a kernel. If a product dimension is zero, the empty trace is zero and the trace-one premise is impossible.",
+      "clause": "density",
+      "conclusion": "The density predicate specifies the input family for the comparison at the end of the target.",
+      "definitions": "IsDensity is the conjunction of positive semidefiniteness and complex trace equal to one.",
+      "dependencies": "Target.lean uses Mathlib Matrix.PosSemidef and Matrix.trace for the density predicate.",
+      "hypotheses": "The density hypothesis applies to the joint state. Its partial trace gives a reduced density matrix by positivity and preservation of trace.",
+      "nonvacuity": "Every nonempty finite product space has a trace-one rank-one projector onto a basis vector.",
+      "quantifiers": "The matrix ρ is quantified for every pair of finite dimensions on the whole product index type.",
+      "scope_and_credit": "Section VI calls ρ₁₂ a bipartite state. The frozen finite matrix version makes the standard state conditions explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-dimensional second factor there is one summand. A zero-dimensional product cannot supply a state of trace one.",
+      "clause": "partial-trace",
+      "conclusion": "The resulting matrix on the first factor is ρ₁, which is the state in the left-side discord.",
+      "definitions": "partialTrace₂ takes entries ρ (a,b) (c,b) with the same discarded index on both sides and sums over that index.",
+      "dependencies": "The definition uses Mathlib finite sums indexed by Fin d₂ and product coordinates for matrices.",
+      "hypotheses": "The formula is typed on the joint product space and uses the same matrix that satisfies the density premise.",
+      "nonvacuity": "The second-factor sum is defined for the archived flagged state on two two-dimensional factors and gives the recorded marginal.",
+      "quantifiers": "For each pair of retained basis indices a and c, the sum ranges over all second-factor indices b.",
+      "scope_and_credit": "The index formula expands tr₂ in the product basis for the reduced state specified in Section VI.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the second factor is one-dimensional, tensoring with its identity agrees with H under the canonical index identification.",
+      "clause": "observable",
+      "conclusion": "The joint expression uses liftLeft H and the reduced expression uses the original H.",
+      "definitions": "liftLeft is the matrix Kronecker product of H with the identity on the second factor.",
+      "dependencies": "The target realizes the tensor product with Mathlib Matrix.kroneckerMap using complex multiplication.",
+      "hypotheses": "The explicit premise H.IsHermitian makes H an observable and makes the tensor product with the identity Hermitian.",
+      "nonvacuity": "Hermitian observables include zero and the nonzero Hermitian qubit X used in the archived refutation.",
+      "quantifiers": "The target ranges over every Hermitian H on the first factor for each pair of finite dimensions.",
+      "scope_and_credit": "The Section VI comparison uses a system-1 observable H and exactly the joint lift H ⊗ 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When λᵢ+λⱼ=0, both eigenvalues are zero and the commutator entry vanishes. The difference of any two Hermitian SLD solutions is supported on the kernel-to-kernel block. The trace of ρL² is thus independent of the choice.",
+      "clause": "sld",
+      "conclusion": "The two valid derivatives supply the inputs to the Fisher terms in the two corresponding discord expressions.",
+      "definitions": "IsSLD combines Hermiticity of L with i(ρH − Hρ) = (Lρ + ρL)/2 for the relevant state and observable.",
+      "dependencies": "The equation uses Mathlib Hermitian matrices, matrix products and complex scalar multiplication by i and one half.",
+      "hypotheses": "IsSLD is required for both the joint pair with the lifted observable and the reduced pair with the local observable.",
+      "nonvacuity": "In an eigenbasis of the state, take Lᵢⱼ = 2i(λᵢ−λⱼ)Kᵢⱼ/(λᵢ+λⱼ) when the denominator is positive and zero otherwise. This gives a Hermitian solution even for a singular density matrix. The archive records explicit witnesses for both spaces.",
+      "quantifiers": "The universal statement binds a joint matrix L₁₂ and a reduced matrix L₁ independently.",
+      "scope_and_credit": "Section II after Eq. (6) specifies the derivative equation, with [ρ,K]=ρK−Kρ. Because the information is independent of all admissible Hermitian SLD choices, universal quantification over both derivatives implements the finite-dimensional source question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the state and observable commute, L = 0 is valid and the trace is zero for every valid SLD by the kernel condition.",
+      "clause": "sld-fisher",
+      "conclusion": "The Fisher term enters each discord with positive sign and the normalization of Eq. (6).",
+      "definitions": "fisherSLD is one quarter of the real part of the trace of ρ * L * L, the trace of ρL².",
+      "dependencies": "Matrix multiplication is associative and cyclicity of trace gives tr(ρL²)=tr(LρL), which is real and nonnegative for Hermitian L and positive semidefinite ρ. Taking Complex.re retains the value in Eq. (6).",
+      "hypotheses": "The density condition and valid SLD premises give Hermitian ρ and L in the intended domain.",
+      "nonvacuity": "For admissible finite matrices the products and trace are defined, and the archived example includes explicit SLD solutions.",
+      "quantifiers": "The same Fisher expression is evaluated for the joint and reduced states with their respective Hermitian derivatives.",
+      "scope_and_credit": "Li, Luo and Zhang use the coefficient 1/4 in Section II Eq. (6), reproduced by the frozen definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive square root is defined for singular as well as invertible states. A commuting state and observable give a zero commutator.",
+      "clause": "wigner-yanase",
+      "conclusion": "The displayed I_W is the Wigner–Yanase term subtracted from I_F on each side of the comparison.",
+      "definitions": "skewWY is minus one half of the real trace of the square of [sqrt(ρ), H]. The square root is the positive semidefinite matrix root.",
+      "dependencies": "The target uses Mathlib CFC.sqrt and ordinary matrix squaring and trace. Complex.re preserves the real value of the trace here.",
+      "hypotheses": "The state is positive semidefinite and the observable is Hermitian, so the commutator is skew-Hermitian and its square has real trace.",
+      "nonvacuity": "Both the input density matrix and its partial trace have the positive semidefinite square root required by the displayed formula.",
+      "quantifiers": "The skew information is evaluated twice, on the reduced pair and on the joint pair, using the respective observable.",
+      "scope_and_credit": "Section II Eq. (7) supplies the minus one half coefficient and places the square on the commutator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When both information terms vanish for a commuting pair, their difference is zero with the same definition.",
+      "clause": "fisher-discord",
+      "conclusion": "The difference enters as one real quantity for the reduced pair and one real quantity for the joint pair.",
+      "definitions": "The two inline Lean differences each expand the definition C = I_F − I_W from the frozen aligned display.",
+      "dependencies": "The two values use only the target’s Fisher and skew-information definitions and subtraction in ℝ.",
+      "hypotheses": "Each difference uses one common state for its two component terms, with the SLD constraint using that pair’s observable.",
+      "nonvacuity": "Both quantities are defined on the archived finite example. The recorded discord values are zero jointly and 4/25 after reduction.",
+      "quantifiers": "C is evaluated at each of the two state–observable pairs with the matching derivative for its Fisher term.",
+      "scope_and_credit": "Section III Eq. (10) defines Fisher discord by subtraction, and Section VI applies this difference to the lifted observable.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier over natural dimensions includes zero, where trace one makes the premise impossible. Rank-deficient states of positive dimension remain included.",
+      "clause": "monotonicity",
+      "conclusion": "The requested direction is C(ρ₁,H) ≤ C(ρ₁₂,H ⊗ I_{d₂}), so the comparison would rule out an increase after tracing out system 2.",
+      "definitions": "The jointly evaluated discord uses the local observable lifted by the identity. The reduced discord uses the second-factor partial trace.",
+      "dependencies": "The target uses Mathlib and the definitions in the frozen file. The independently attributed disproof is cited as a separate upstream result.",
+      "hypotheses": "There is one density premise, one local Hermiticity premise and two IsSLD premises. Reduced positivity and trace one follow from the joint density premise.",
+      "nonvacuity": "The archive and fixed Result.lean record admissible SLDs on both spaces for d₁ = d₂ = 2. The two-qubit example has reduced discord 4/25 and joint discord zero.",
+      "quantifiers": "The target quantifies over d₁, d₂, the joint density matrix, the local observable, and every pair of joint and reduced SLD solutions.",
+      "scope_and_credit": "The authors pose the bipartite question in arXiv:2510.15375v1 Section VI. The frozen target makes the finite-dimensional scope explicit, and the finite counterexample answers the unrestricted monotonicity question negatively as well.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a85b79f3d9181046276ca2cf1bdb078f6fa98bc32f213e27dfc24feb9be3bad4",
+  "repository": "lean4human/L4H-20261210-041500-8220-FisherDiscordPartialTraceMonotonicity",
+  "reviewer_operation": "site-review-6xNytZAwae7qSzxY6XWQVaYBReq2haKy18pLquBpJcA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the finite-dimensional question as reduced discord at most joint discord, with the second-factor trace and the correctly lifted observable from Section VI. The hypotheses and definitions cover density, the two Hermitian SLD equations, both information normalizations in Section II, and their difference in Section III. Every clause maps to exact frozen README and Lean text. The preprint asks a bipartite question without an explicit dimension bound in that paragraph. The target explicitly represents the finite-dimensional case, and the archived finite disproof refutes a universal extension to a larger class containing those states. Hermitian SLDs exist for every finite density matrix and Hermitian observable by the eigenbasis equation, and the kernel freedom leaves the Fisher information invariant. Therefore the two universal SLD parameters preserve the source comparison, including singular states.",
+  "source_digest": "940fd667077027e74e4d59dcce959323d428f03f80524204d87b390ff8aef199",
+  "target_id": "proposition"
+}
