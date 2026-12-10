@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041500-8220-FisherDiscordPartialTraceMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\rho_{12}$ be a density matrix on $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_2}$, let $H$ be a Hermitian observable on $\\mathbb C^{d_1}$, and put $\\rho_1=\\operatorname{tr}_2\\rho_{12}$. For a state $\\sigma$ and an observable $K$, let $L$ be a symmetric logarithmic derivative and use the preprint’s normalization of the SLD Fisher information and the Wigner–Yanase skew information to define Fisher discord.\n\n$$\n\\begin{aligned}\nI_{\\mathrm F}(\\sigma,K)&=\\tfrac14\\operatorname{Re}\\operatorname{tr}(\\sigma L^2),\\\\\nI_{\\mathrm W}(\\sigma,K)&=-\\tfrac12\\operatorname{Re}\\operatorname{tr}\\bigl([\\sqrt{\\sigma},K]^2\\bigr),\\\\\nC(\\sigma,K)&=I_{\\mathrm F}(\\sigma,K)-I_{\\mathrm W}(\\sigma,K).\n\\end{aligned}\n$$\n\nFor every finite pair of dimensions, every such $\\rho_{12}$ and $H$, and every pair of Hermitian symmetric logarithmic derivatives for the joint and reduced states, does tracing out the second subsystem give the inequality below?\n\n$$\nC(\\rho_1,H)\\ \\le\\ C(\\rho_{12},H\\otimes I_{d_2}).\n$$",
+          "title": "Li–Luo–Zhang’s question on Fisher discord under partial trace",
+          "value": "The comparison asks whether the difference of two individually monotone information quantities can increase when a subsystem is discarded."
+        },
+        "zh": {
+          "statement": "设 $\\rho_{12}$ 是 $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_2}$ 上的密度矩阵，$H$ 是 $\\mathbb C^{d_1}$ 上的厄米可观测量，记 $\\rho_1=\\operatorname{tr}_2\\rho_{12}$。对状态 $\\sigma$ 与可观测量 $K$，取对称对数导数 $L$，按预印本的归一化，用对称对数导数量子费舍尔信息与 Wigner–Yanase 斜信息之差定义费舍尔失谐。\n\n$$\n\\begin{aligned}\nI_{\\mathrm F}(\\sigma,K)&=\\tfrac14\\operatorname{Re}\\operatorname{tr}(\\sigma L^2),\\\\\nI_{\\mathrm W}(\\sigma,K)&=-\\tfrac12\\operatorname{Re}\\operatorname{tr}\\bigl([\\sqrt{\\sigma},K]^2\\bigr),\\\\\nC(\\sigma,K)&=I_{\\mathrm F}(\\sigma,K)-I_{\\mathrm W}(\\sigma,K).\n\\end{aligned}\n$$\n\n对任意有限维数、任意上述 $\\rho_{12}$ 和 $H$，以及分别为联合态与约化态选取的任意一对厄米对称对数导数，对第二个子系统取偏迹后是否总满足下列不等式？\n\n$$\nC(\\rho_1,H)\\ \\le\\ C(\\rho_{12},H\\otimes I_{d_2}).\n$$",
+          "title": "费舍尔失谐在偏迹下是否不增",
+          "value": "两种信息量各自在偏迹下不增。本题问舍弃一个子系统时，它们的差是否会增大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Huihui Li",
+          "Shunlong Luo",
+          "Yue Zhang"
+        ],
+        "locator": "§ VI (Summary), printed and PDF p. 10, right column, fourth paragraph, beginning “Both the quantum Fisher information based on the symmetric logarithmic derivative”. The question follows “It is natural to consider such an open question”. The definitions are in § II, p. 2, Eqs. (6)–(7), and § III, p. 3, Eq. (10).",
+        "path": "README.md",
+        "prior_credit": "Li, Luo and Zhang pose partial-trace monotonicity of Fisher discord as an open question in the cited preprint. TrureTuring’s pinned Lean theorem refutes the full finite-dimensional comparison. Its flagged two-qubit example has joint discord zero and reduced discord 4/25.",
+        "revision": "de67461b7109c1335cac488c35adf1d9d9d3fbd2",
+        "sha256": "940fd667077027e74e4d59dcce959323d428f03f80524204d87b390ff8aef199"
+      },
+      "state": "preparing",
+      "target_digest": "076dccec63110c05a0a1ded250cc91e0fc6e581fe4a9778a4fff1de67dfd5d6b"
+    }
+  }
 }
