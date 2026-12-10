@@ -24,6 +24,30 @@
           "value": "两种信息量各自在偏迹下不增。本题问舍弃一个子系统时，它们的差是否会增大。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero-dimensional products have empty trace zero and violate trace one. Singular states remain admissible. The SLD equation is solvable on the nonzero eigenvalue sums, with kernel-to-kernel freedom giving no contribution to the Fisher trace.",
+        "correspondence": {
+          "conclusion": "The reduced discord computed with the local H is at most the joint discord computed with H tensored with the identity on the discarded subsystem.",
+          "correspondence": "The product of Fin index types gives the tensor-product basis, partialTrace₂ sums the second coordinate, liftLeft tensors H with the identity, and the two real differences expand C on the two sides.",
+          "definitions": "Section II Eqs. (6) and (7) and the equation immediately after (6) specify the SLD, the one-quarter Fisher term and the minus-one-half Wigner–Yanase term. Section III Eq. (10) subtracts the second term from the first.",
+          "hypotheses": "The joint density matrix is positive semidefinite of trace one. H is Hermitian on the first factor. The joint and reduced SLDs are Hermitian and satisfy the SLD equation with their respective states and observables.",
+          "reviewer": "site-review-6xNytZAwae7qSzxY6XWQVaYBReq2haKy18pLquBpJcA",
+          "scope": "The source asks about bipartite states. This target registers the finite-dimensional comparison, including mixed and rank-deficient states and all admissible Hermitian SLD choices.",
+          "source_statement": "Section VI, page 10, right column, fourth paragraph asks whether Fisher discord for a bipartite state is nonincreasing upon tracing out the second subsystem. The frozen README states the universal nonincrease comparison in finite dimensions."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib and uses its matrix positivity, trace, Kronecker product and continuous-functional-calculus square root. The archived disproof is a separately pinned citation.",
+        "domains": "Both dimensions are natural numbers. The joint state and observable act on the indicated finite complex spaces, and the two SLD matrices are separately typed on the joint and retained spaces.",
+        "evidence": {
+          "audit_sha256": "5593ab1ecf81acffc226fd4e222183589d07116e4f1398896357e74c86e35704",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a85b79f3d9181046276ca2cf1bdb078f6fa98bc32f213e27dfc24feb9be3bad4"
+        },
+        "nonvacuity": "Trace-one projectors exist on nonempty finite product spaces. The archived two-qubit example exhibits a legitimate joint density matrix, observable and SLD on each space.",
+        "preparer": "site-publication-de67461b7109c1335cac488c35adf1d9d9d3fbd2",
+        "reviewer": "site-review-6xNytZAwae7qSzxY6XWQVaYBReq2haKy18pLquBpJcA",
+        "source_sha256": "940fd667077027e74e4d59dcce959323d428f03f80524204d87b390ff8aef199",
+        "target_digest": "076dccec63110c05a0a1ded250cc91e0fc6e581fe4a9778a4fff1de67dfd5d6b"
+      },
       "source": {
         "authors": [
           "Huihui Li",
@@ -36,7 +60,7 @@
         "revision": "de67461b7109c1335cac488c35adf1d9d9d3fbd2",
         "sha256": "940fd667077027e74e4d59dcce959323d428f03f80524204d87b390ff8aef199"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "076dccec63110c05a0a1ded250cc91e0fc6e581fe4a9778a4fff1de67dfd5d6b"
     }
   }
